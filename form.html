@@ -1,29 +1,1045 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ckb" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us</title>
-<style>
-	body { font-family: system-ui, sans-serif; background: #f4f4f4; display: flex; justify-content: center; padding-top: 4rem; }
-	form { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.1); width: 100%; max-width: 420px; }
-	h1 { margin-top: 0; font-size: 1.4rem; }
-	label { display: block; margin-top: 1rem; font-weight: 600; font-size: .9rem; }
-	input, textarea { width: 100%; box-sizing: border-box; padding: .5rem; margin-top: .25rem; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
-	textarea { resize: vertical; min-height: 120px; }
-	button { margin-top: 1.25rem; width: 100%; padding: .6rem; background: #075985; color: #fff; border: none; border-radius: 4px; font-size: 1rem; cursor: pointer; }
-	button:hover { background: #0369a1; }
-	.ok { color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; padding: .75rem; border-radius: 4px; margin-bottom: 1rem; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پرسیارنامەی هاوپەیمانیی هێزە سیاسییەکانی کوردستانی ئێران (CPFIK)</title>
+  <style>
+    :root {
+      --bg-top: #f6f3ec;
+      --bg-bottom: #ebe6da;
+      --surface: #ffffff;
+      --surface-tint: #faf9f5;
+      --border: #e4dfd2;
+      --border-hover: #c5beac;
+      --ink: #17211d;
+      --muted: #5a6560;
+      --primary: #124734;
+      --primary-deep: #0b3124;
+      --primary-soft: #eaf3ef;
+      --gold: #c98a2c;
+      --gold-soft: #fbf4e6;
+      --gold-border: #e7cfa1;
+      --danger: #a62626;
+      --danger-soft: #fdf0f0;
+      --shadow-lg: 0 24px 60px rgba(18, 38, 30, 0.10), 0 4px 16px rgba(18, 38, 30, 0.04);
+      --shadow-sm: 0 2px 6px rgba(18, 38, 30, 0.05);
+      --radius-xl: 22px;
+      --radius-md: 12px;
+      --font: "Vazirmatn", "Noto Sans Arabic", "Noto Naskh Arabic", "Tahoma", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 14px 52px;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14.5px;
+      line-height: 1.6;
+      background:
+        radial-gradient(900px 420px at 88% -6%, rgba(201, 138, 44, 0.14), transparent 62%),
+        radial-gradient(820px 460px at 10% 4%, rgba(18, 71, 52, 0.11), transparent 60%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    }
+
+    .shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .card-frame {
+      background: var(--surface);
+      border: 1px solid rgba(228, 223, 210, 0.95);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero {
+      position: relative;
+      padding: 24px 26px 20px;
+      color: #f8f6f0;
+      background:
+        radial-gradient(480px 200px at 8% 12%, rgba(201, 138, 44, 0.28), transparent 68%),
+        linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #f6e7c7;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e5ad4c;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      color: rgba(248, 246, 240, 0.85);
+    }
+
+    .meta-pills span {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(248, 246, 240, 0.84);
+    }
+
+    details.about {
+      margin-top: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      color: rgba(248, 246, 240, 0.9);
+    }
+
+    details.about summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #f8e5be;
+      list-style: none;
+    }
+
+    details.about summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.about summary::before {
+      content: "▾ ";
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+
+    details.about:not([open]) summary::before {
+      content: "◂ ";
+    }
+
+    details.about p {
+      margin: 6px 0 2px;
+      line-height: 1.55;
+    }
+
+    .stepper-bar {
+      padding: 12px 22px 10px;
+      background: var(--surface-tint);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-tab {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--border-hover);
+      color: var(--ink);
+    }
+
+    .step-num {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #ece8de;
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+
+    .step-tab.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(18, 71, 52, 0.22);
+    }
+
+    .step-tab.active .step-num {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .step-tab.done:not(.active) {
+      border-color: #b7d2c6;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .step-tab.done:not(.active) .step-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: #e6e0d2;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--primary) 100%);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .form-body {
+      padding: 20px 26px 22px;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: panelIn 0.22s ease;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-deep);
+    }
+
+    .panel-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    fieldset.q {
+      border: 0;
+      margin: 0 0 16px;
+      padding: 0 0 15px;
+      border-bottom: 1px solid #efebe0;
+    }
+
+    fieldset.q:last-of-type {
+      border-bottom: 0;
+      margin-bottom: 4px;
+      padding-bottom: 2px;
+    }
+
+    legend.q-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      width: 100%;
+      padding: 0;
+      margin-bottom: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .q-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    .rule-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f3f0e7;
+      border: 1px solid #e6e0d2;
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .options.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    label.opt {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-tint);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.38;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    label.opt:hover {
+      border-color: var(--border-hover);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    label.opt input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .marker {
+      flex: 0 0 17px;
+      width: 17px;
+      height: 17px;
+      border: 1.8px solid #b5ae9c;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    label.opt input[type="radio"] + .marker {
+      border-radius: 50%;
+    }
+
+    label.opt input[type="checkbox"] + .marker {
+      border-radius: 5px;
+    }
+
+    label.opt input:focus-visible + .marker {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    label.opt input:checked + .marker {
+      border-color: var(--primary);
+      background: var(--primary);
+      box-shadow: inset 0 0 0 3px #ffffff;
+    }
+
+    label.opt input[type="checkbox"]:checked + .marker {
+      box-shadow: none;
+    }
+
+    label.opt input[type="checkbox"]:checked + .marker::after {
+      content: "✓";
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    label.opt:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(18, 71, 52, 0.08);
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface-tint);
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    select:focus,
+    textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(18, 71, 52, 0.13);
+    }
+
+    .sub-wrap {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-tint);
+      border: 1px dashed #c8c1b0;
+    }
+
+    .sub-wrap label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.btn:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-tint);
+    }
+
+    button.btn-primary {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(18, 71, 52, 0.22);
+    }
+
+    button.btn-primary:hover {
+      filter: brightness(1.06);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+    }
+
+    button.btn-quiet {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      font-weight: 600;
+    }
+
+    button.btn-quiet:hover {
+      background: #f3f0e7;
+      color: var(--ink);
+    }
+
+    .alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.error {
+      background: var(--danger-soft);
+      border: 1px solid #f2c2c2;
+      color: var(--danger);
+    }
+
+    .page-foot {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 14px 10px 36px;
+      }
+
+      .hero,
+      .stepper-bar,
+      .form-body {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .step-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .options,
+      .options.cols-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-<form method="POST" action="/contact">
-	<h1>Contact Us</h1>
-	{{if .Sent}}<div class="ok">Thanks! Your message has been received.</div>{{end}}
-	<label>Name <input type="text" name="name" required></label>
-	<label>Email <input type="email" name="email" required></label>
-	<label>Message <textarea name="message" required></textarea></label>
-	<button type="submit">Send</button>
-</form>
+  <main class="shell">
+    <div class="card-frame">
+      <header class="hero">
+        <div class="hero-top">
+          <span class="badge"><span class="badge-dot"></span>پرسیارنامەی سەربەخۆ و نافەرمی</span>
+          <div class="meta-pills">
+            <span>نزیکەی ٢ خولەک</span>
+            <span>١٦ پرسیار</span>
+            <span>نیشانەی (*) پێویستە</span>
+          </div>
+        </div>
+        <h1>هاوپەیمانیی هێزە سیاسییەکانی کوردستانی ئێران (CPFIK)</h1>
+        <p class="subtitle">گفتوگۆ، پێشنیار و هەڵسەنگاندنی گشتی دەربارەی دۆخی ئێستا و داهاتووی هاوپەیمانییەکە.</p>
+        <details class="about">
+          <summary>بۆچی ئەم پرسیارنامەیە؟</summary>
+          <p>ئەم پرسیارنامەیە لەلایەن تاک یان گرووپێکی سەربەخۆوە ئامادە کراوە و هیچ پەیوەندییەکی فەرمی یان نوێنەرایەتیی لەگەڵ CPFIK یان هیچ یەک لە حیزبەکانیدا نییە. ڕەخنە و پێشنیاری جیاواز بەخێرهاتن.</p>
+        </details>
+      </header>
+
+      <nav class="stepper-bar" aria-label="هەنگاوەکانی پرسیارنامە">
+        <div class="step-tabs" role="tablist">
+          <button type="button" class="step-tab active" data-step="0" role="tab" aria-selected="true">
+            <span class="step-num">١</span>
+            <span>تێگەیشتن و ئەرک</span>
+          </button>
+          <button type="button" class="step-tab" data-step="1" role="tab" aria-selected="false">
+            <span class="step-num">٢</span>
+            <span>چالاکی و گفتوگۆ</span>
+          </button>
+          <button type="button" class="step-tab" data-step="2" role="tab" aria-selected="false">
+            <span class="step-num">٣</span>
+            <span>داهاتوو و پێشنیار</span>
+          </button>
+          <button type="button" class="step-tab" data-step="3" role="tab" aria-selected="false">
+            <span class="step-num">٤</span>
+            <span>زانیاریی گشتی</span>
+          </button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </nav>
+
+      <!-- Replace action="" with your endpoint URL -->
+      <form id="pollForm" class="form-body" action="" method="POST" novalidate>
+        <!-- Step 1 -->
+        <section class="step-panel active" data-panel="0">
+          <div class="panel-head">
+            <h2>تێگەیشتن و هەڵسەنگاندن</h2>
+            <span class="panel-pill">هەنگاوی ١ لە ٤</span>
+          </div>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">١</span>
+              <span>تا چەندە لە هاوپەیمانیی هێزە سیاسییەکانی کوردستانی ئێران (CPFIK) ئاگاداریت؟ <span class="req">*</span></span>
+              <span class="rule-tag">یەک وەڵام</span>
+            </legend>
+            <div class="options">
+              <label class="opt"><input type="radio" name="q1_awareness" value="بە تەواوی ئاگادارم"><span class="marker"></span><span>بە تەواوی ئاگادارم</span></label>
+              <label class="opt"><input type="radio" name="q1_awareness" value="تا ڕادەیەک ئاگادارم"><span class="marker"></span><span>تا ڕادەیەک ئاگادارم</span></label>
+              <label class="opt"><input type="radio" name="q1_awareness" value="تەنها ناوم بیستووە"><span class="marker"></span><span>تەنها ناوم بیستووە</span></label>
+              <label class="opt"><input type="radio" name="q1_awareness" value="هیچ زانیارییەکم نییە"><span class="marker"></span><span>هیچ زانیارییەکم نییە</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">٢</span>
+              <span>بە بڕوای تۆ، گرنگترین ئەرکی هاوپەیمانییەکە چی دەبێت؟ <span class="req">*</span></span>
+              <span class="rule-tag">یەک وەڵام</span>
+            </legend>
+            <div class="options">
+              <label class="opt"><input type="radio" name="q2_mission" value="هاوئاهەنگکردنی هێزە سیاسییەکان"><span class="marker"></span><span>هاوئاهەنگکردنی هێزە سیاسییەکان</span></label>
+              <label class="opt"><input type="radio" name="q2_mission" value="دروستکردنی بەرنامەیەکی سیاسیی هاوبەش"><span class="marker"></span><span>بەرنامەیەکی سیاسیی هاوبەش</span></label>
+              <label class="opt"><input type="radio" name="q2_mission" value="نوێنەرایەتیکردنی داواکارییەکانی خەڵک"><span class="marker"></span><span>نوێنەرایەتیی داواکارییەکانی خەڵک</span></label>
+              <label class="opt"><input type="radio" name="q2_mission" value="ئامادەکاری بۆ قۆناغی گواستنەوەی سیاسی"><span class="marker"></span><span>ئامادەکاری بۆ گواستنەوەی سیاسی</span></label>
+              <label class="opt"><input type="radio" name="q2_mission" value="پەرەپێدانی پەیوەندی لەگەڵ ئۆپۆزیسیۆنی ئێران"><span class="marker"></span><span>پەیوەندی لەگەڵ ئۆپۆزیسیۆنی ئێران</span></label>
+              <label class="opt"><input type="radio" name="q2_mission" value="هەموو ئەمانە"><span class="marker"></span><span>هەموو ئەمانە</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">٣</span>
+              <span>لە کام بوارانەدا پێویستی بە کارکردنی زیاتر هەیە؟</span>
+              <span class="rule-tag">تا ٣ وەڵام</span>
+            </legend>
+            <div class="options" data-max="3">
+              <label class="opt"><input type="checkbox" name="q3_gaps" value="ڕوونکردنەوەی ئامانج و بەرنامە"><span class="marker"></span><span>ڕوونکردنەوەی ئامانج و بەرنامە</span></label>
+              <label class="opt"><input type="checkbox" name="q3_gaps" value="پەیوەندی لەگەڵ خەڵک"><span class="marker"></span><span>پەیوەندی لەگەڵ خەڵک</span></label>
+              <label class="opt"><input type="checkbox" name="q3_gaps" value="دیپلۆماسی و پەیوەندیی نێودەوڵەتی"><span class="marker"></span><span>دیپلۆماسی و پەیوەندیی نێودەوڵەتی</span></label>
+              <label class="opt"><input type="checkbox" name="q3_gaps" value="هاوئاهەنگیی ناوخۆیی"><span class="marker"></span><span>هاوئاهەنگیی ناوخۆیی</span></label>
+              <label class="opt"><input type="checkbox" name="q3_gaps" value="بەشداریی ژنان و گەنجان"><span class="marker"></span><span>بەشداریی ژنان و گەنجان</span></label>
+              <label class="opt"><input type="checkbox" name="q3_gaps" value="میدیا و ڕاگەیاندن"><span class="marker"></span><span>میدیا و ڕاگەیاندن</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="step-panel" data-panel="1">
+          <div class="panel-head">
+            <h2>چالاکی، گفتوگۆ و پەیوەندی لەگەڵ خەڵک</h2>
+            <span class="panel-pill">هەنگاوی ٢ لە ٤</span>
+          </div>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">٤</span>
+              <span>چ جۆرە چالاکییەکان دەبێت بەردەوام ئەنجام بدرێن؟</span>
+              <span class="rule-tag">چەند وەڵامێک</span>
+            </legend>
+            <div class="options">
+              <label class="opt"><input type="checkbox" name="q4_activities" value="کۆبوونەوەی بەردەوامی ئەندامان"><span class="marker"></span><span>کۆبوونەوەی بەردەوامی ئەندامان</span></label>
+              <label class="opt"><input type="checkbox" name="q4_activities" value="ڕاگەیاندنی هەڵوێستی هاوبەش"><span class="marker"></span><span>ڕاگەیاندنی هەڵوێستی هاوبەش</span></label>
+              <label class="opt"><input type="checkbox" name="q4_activities" value="گفتوگۆی گشتی لە Clubhouse"><span class="marker"></span><span>گفتوگۆی گشتی لە Clubhouse</span></label>
+              <label class="opt"><input type="checkbox" name="q4_activities" value="دانیشتن لەگەڵ چالاکانی مەدەنی"><span class="marker"></span><span>دانیشتن لەگەڵ چالاکانی مەدەنی</span></label>
+              <label class="opt"><input type="checkbox" name="q4_activities" value="بەرنامە بۆ گەنجان و خوێندکاران"><span class="marker"></span><span>بەرنامە بۆ گەنجان و خوێندکاران</span></label>
+              <label class="opt"><input type="checkbox" name="q4_activities" value="بەرنامە بۆ ژنان"><span class="marker"></span><span>بەرنامە بۆ ژنان</span></label>
+              <label class="opt"><input type="checkbox" name="q4_activities" value="توێژینەوە و پڕۆژەی پسپۆڕانە"><span class="marker"></span><span>توێژینەوە و پڕۆژەی پسپۆڕانە</span></label>
+              <label class="opt"><input type="checkbox" name="q4_activities" value="تیمی پسپۆڕی و کۆمیتەکان"><span class="marker"></span><span>تیمی پسپۆڕی و کۆمیتەکان</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">٥</span>
+              <span>چ جۆرە گفتوگۆیەکی گشتی بەسوودتر دەزانیت؟</span>
+              <span class="rule-tag">تا ٣ وەڵام</span>
+            </legend>
+            <div class="options" data-max="3">
+              <label class="opt"><input type="checkbox" name="q5_discussions" value="گفتوگۆی کراوە لەسەر ئامانج و بەرنامە"><span class="marker"></span><span>گفتوگۆی کراوە لەسەر ئامانج و بەرنامە</span></label>
+              <label class="opt"><input type="checkbox" name="q5_discussions" value="پرسیار و وەڵام لەگەڵ نوێنەرانی حیزبەکان"><span class="marker"></span><span>پرسیار و وەڵام لەگەڵ نوێنەران</span></label>
+              <label class="opt"><input type="checkbox" name="q5_discussions" value="گفتوگۆی ڕەخنەگرانە و بێلایەن"><span class="marker"></span><span>گفتوگۆی ڕەخنەگرانە و بێلایەن</span></label>
+              <label class="opt"><input type="checkbox" name="q5_discussions" value="گفتوگۆ لەگەڵ چالاکانی مەدەنی و سەربەخۆ"><span class="marker"></span><span>لەگەڵ چالاکانی مەدەنی و سەربەخۆ</span></label>
+              <label class="opt"><input type="checkbox" name="q5_discussions" value="گفتوگۆی ژنان و گەنجان"><span class="marker"></span><span>گفتوگۆی ژنان و گەنجان</span></label>
+              <label class="opt"><input type="checkbox" name="q5_discussions" value="گفتوگۆ لەسەر پڕۆژە و چارەسەری کردەیی"><span class="marker"></span><span>پڕۆژە و چارەسەری کردەیی</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">٦</span>
+              <span>کام پڕۆژە دەتوانێت ببێتە یەکەم هەنگاوی هاوبەشی هاوپەیمانییەکە؟</span>
+              <span class="rule-tag">یەک وەڵام</span>
+            </legend>
+            <div class="options">
+              <label class="opt"><input type="radio" name="q6_first_project" value="ناوەندی هاوبەشی زانیاری و ڕاگەیاندن"><span class="marker"></span><span>ناوەندی هاوبەشی زانیاری و ڕاگەیاندن</span></label>
+              <label class="opt"><input type="radio" name="q6_first_project" value="بەڵگەنامەی هاوبەش لەسەر ماف و داواکارییەکان"><span class="marker"></span><span>بەڵگەنامەی هاوبەش لەسەر مافەکان</span></label>
+              <label class="opt"><input type="radio" name="q6_first_project" value="تیمی پسپۆڕ بۆ قۆناغی گواستنەوە"><span class="marker"></span><span>تیمی پسپۆڕ بۆ قۆناغی گواستنەوە</span></label>
+              <label class="opt"><input type="radio" name="q6_first_project" value="پەروەردەی دیموکراسی و هۆشیاریی مەدەنی"><span class="marker"></span><span>پەروەردەی دیموکراسی و هۆشیاریی مەدەنی</span></label>
+              <label class="opt"><input type="radio" name="q6_first_project" value="هاوکاری لەگەڵ کۆمەڵگەی مەدەنی"><span class="marker"></span><span>هاوکاری لەگەڵ کۆمەڵگەی مەدەنی</span></label>
+              <label class="opt"><input type="radio" name="q6_first_project" value="پڕۆژەی پاراستنی مافەکان"><span class="marker"></span><span>پڕۆژەی پاراستنی مافەکان</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">٧</span>
+              <span>چۆن خەڵک لە کار و بڕیارەکانی هاوپەیمانییەکە ئاگادار بکرێنەوە؟</span>
+              <span class="rule-tag">تا ٢ وەڵام</span>
+            </legend>
+            <div class="options" data-max="2">
+              <label class="opt"><input type="checkbox" name="q7_updates" value="ڕاپۆرتی مانگانەی چالاکییەکان"><span class="marker"></span><span>ڕاپۆرتی مانگانەی چالاکییەکان</span></label>
+              <label class="opt"><input type="checkbox" name="q7_updates" value="ڕاگەیاندنی بەردەوام لە تۆڕە کۆمەڵایەتییەکان"><span class="marker"></span><span>تۆڕە کۆمەڵایەتییەکان</span></label>
+              <label class="opt"><input type="checkbox" name="q7_updates" value="بەرنامەی ڕاستەوخۆ لەگەڵ نوێنەران"><span class="marker"></span><span>بەرنامەی ڕاستەوخۆ لەگەڵ نوێنەران</span></label>
+              <label class="opt"><input type="checkbox" name="q7_updates" value="بڵاوکردنەوەی پلانی کار و ئامانجەکان"><span class="marker"></span><span>بڵاوکردنەوەی پلانی کار و ئامانجەکان</span></label>
+              <label class="opt"><input type="checkbox" name="q7_updates" value="سیستەمی وەرگرتنی ڕەخنە و پێشنیار"><span class="marker"></span><span>سیستەمی وەرگرتنی ڕەخنە و پێشنیار</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="step-panel" data-panel="2">
+          <div class="panel-head">
+            <h2>ئامادەکاری بۆ داهاتوو، ڕەخنە و بەشداری</h2>
+            <span class="panel-pill">هەنگاوی ٣ لە ٤</span>
+          </div>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">٨</span>
+              <span>لە بەرنامە گشتییەکان و ئامادەکاری بۆ گۆڕانکاریی سیاسی لە ئێراندا، کام بوارانە لە پێشینەدان؟</span>
+              <span class="rule-tag">تا ٣ وەڵام</span>
+            </legend>
+            <div class="options" data-max="3">
+              <label class="opt"><input type="checkbox" name="q8_priorities" value="داهاتووی سیاسی و دەستووری"><span class="marker"></span><span>داهاتووی سیاسی و دەستووری</span></label>
+              <label class="opt"><input type="checkbox" name="q8_priorities" value="پلانی بەڕێوەبردنی کاتی"><span class="marker"></span><span>پلانی بەڕێوەبردنی کاتی</span></label>
+              <label class="opt"><input type="checkbox" name="q8_priorities" value="پەیوەندیی کوردستان و دەسەڵاتی ناوەندی"><span class="marker"></span><span>پەیوەندیی کوردستان و ناوەند</span></label>
+              <label class="opt"><input type="checkbox" name="q8_priorities" value="میکانیزمی هەڵبژاردن و نوێنەرایەتی"><span class="marker"></span><span>هەڵبژاردن و نوێنەرایەتی</span></label>
+              <label class="opt"><input type="checkbox" name="q8_priorities" value="ئامادەکردنی کەسانی پسپۆڕ"><span class="marker"></span><span>ئامادەکردنی کەسانی پسپۆڕ</span></label>
+              <label class="opt"><input type="checkbox" name="q8_priorities" value="مافی نەتەوەکان و پێکهاتەکان"><span class="marker"></span><span>مافی نەتەوەکان و پێکهاتەکان</span></label>
+              <label class="opt"><input type="checkbox" name="q8_priorities" value="دیموکراسی، مافی مرۆڤ و ژنان/گەنجان"><span class="marker"></span><span>دیموکراسی، مافی مرۆڤ، ژنان و گەنجان</span></label>
+              <label class="opt"><input type="checkbox" name="q8_priorities" value="ئابووری، ئاسایش و سەقامگیری"><span class="marker"></span><span>ئابووری، ئاسایش و سەقامگیری</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">٩</span>
+              <span>گەورەترین ئاستەنگ لەبەردەم هاوپەیمانییەکە چییە و لەسەر چ بابەتێکی بنەڕەتی دەبێت لە ئێستاوە ڕێککەوتن هەبێت؟</span>
+              <span class="rule-tag">ئارەزوومەندانە</span>
+            </legend>
+            <textarea name="q9_obstacle_consensus" placeholder="تکایە زانیاریی هەستیار یان ناسنامەی کەسانی مەترسیدار مەنووسە..."></textarea>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">١٠</span>
+              <span>تا سێ پێشنیاری کردەیی بۆ پەیوەندیی ڕاستەوخۆتر لەگەڵ خەڵک و چالاکترکردنی هاوپەیمانییەکە</span>
+              <span class="rule-tag">ئارەزوومەندانە</span>
+            </legend>
+            <textarea name="q10_suggestions" placeholder="پێشنیار یان بابەتی گفتوگۆی پێشنیارکراوت بنووسە..."></textarea>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">١١</span>
+              <span>ئایا ئامادەیت بە شێوەیەک لە چالاکییەکان بەشدار بیت؟</span>
+              <span class="rule-tag">چەند وەڵامێک</span>
+            </legend>
+            <div class="options">
+              <label class="opt"><input type="checkbox" name="q11_participate" value="بەشداری لە گفتوگۆ و ژوورەکان"><span class="marker"></span><span>بەشداری لە گفتوگۆ و ژوورەکان</span></label>
+              <label class="opt"><input type="checkbox" name="q11_participate" value="پێشکەشکردنی بیرۆکە و پێشنیار"><span class="marker"></span><span>پێشکەشکردنی بیرۆکە و پێشنیار</span></label>
+              <label class="opt"><input type="checkbox" name="q11_participate" value="هاوکاریی پسپۆڕی و تەکنیکی"><span class="marker"></span><span>هاوکاریی پسپۆڕی و تەکنیکی</span></label>
+              <label class="opt"><input type="checkbox" name="q11_participate" value="کاری کۆمەڵایەتی و مەدەنی"><span class="marker"></span><span>کاری کۆمەڵایەتی و مەدەنی</span></label>
+              <label class="opt"><input type="checkbox" name="q11_participate" value="تەنها ئاگاداربوون لە چالاکییەکان"><span class="marker"></span><span>تەنها ئاگاداربوون لە چالاکییەکان</span></label>
+              <label class="opt"><input type="checkbox" name="q11_participate" value="هێشتا بڕیارم نەداوە"><span class="marker"></span><span>هێشتا بڕیارم نەداوە</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- Step 4 -->
+        <section class="step-panel" data-panel="3">
+          <div class="panel-head">
+            <h2>زانیاریی گشتی بۆ شیکردنەوەی ئاماری</h2>
+            <span class="panel-pill">هەنگاوی ٤ لە ٤ • ئارەزوومەندانە</span>
+          </div>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">١٢</span>
+              <span>ڕەگەز / ناسنامەی ڕەگەزی</span>
+              <span class="rule-tag">یەک وەڵام</span>
+            </legend>
+            <div class="options cols-3">
+              <label class="opt"><input type="radio" name="q12_gender" value="پیاو"><span class="marker"></span><span>پیاو</span></label>
+              <label class="opt"><input type="radio" name="q12_gender" value="ژن"><span class="marker"></span><span>ژن</span></label>
+              <label class="opt"><input type="radio" name="q12_gender" value="نانباینەری (Non-binary)"><span class="marker"></span><span>نانباینەری (Non-binary)</span></label>
+              <label class="opt"><input type="radio" name="q12_gender" value="ناسنامەیەکی تر"><span class="marker"></span><span>ناسنامەیەکی تر</span></label>
+              <label class="opt"><input type="radio" name="q12_gender" value="پێم باشترە وەڵام نەدەم"><span class="marker"></span><span>پێم باشترە وەڵام نەدەم</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">١٣</span>
+              <span>ئێستا لە کوێ دەژیت؟</span>
+              <span class="rule-tag">یەک وەڵام</span>
+            </legend>
+            <div class="options">
+              <label class="opt"><input type="radio" name="q13_location" value="کوردستانی ئێران / ڕۆژهەڵات"><span class="marker"></span><span>کوردستانی ئێران / ڕۆژهەڵات</span></label>
+              <label class="opt"><input type="radio" name="q13_location" value="باشووری کوردستان / عێراق"><span class="marker"></span><span>باشووری کوردستان / عێراق</span></label>
+              <label class="opt"><input type="radio" name="q13_location" value="ناوچەکانی تری ئێران"><span class="marker"></span><span>ناوچەکانی تری ئێران</span></label>
+              <label class="opt"><input type="radio" name="q13_location" value="دەرەوەی ئێران و کوردستان"><span class="marker"></span><span>دەرەوەی ئێران و کوردستان</span></label>
+              <label class="opt"><input type="radio" name="q13_location" value="پێم باشترە وەڵام نەدەم"><span class="marker"></span><span>پێم باشترە وەڵام نەدەم</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">١٤</span>
+              <span>ئایا ئەندامی هیچ یەک لە حیزبە کوردییەکانیت؟</span>
+              <span class="rule-tag">یەک وەڵام</span>
+            </legend>
+            <div class="options cols-3">
+              <label class="opt"><input type="radio" name="q14_party_member" value="بەڵێ"><span class="marker"></span><span>بەڵێ</span></label>
+              <label class="opt"><input type="radio" name="q14_party_member" value="نەخێر"><span class="marker"></span><span>نەخێر</span></label>
+              <label class="opt"><input type="radio" name="q14_party_member" value="پێم باشترە وەڵام نەدەم"><span class="marker"></span><span>پێم باشترە وەڵام نەدەم</span></label>
+            </div>
+            <div class="sub-wrap" id="partySelectWrap" hidden>
+              <label for="partyName">ئەگەر بەڵێ، ئەندامی کام حیزبیت؟ (ئارەزوومەندانە)</label>
+              <select id="partyName" name="q14b_party_name">
+                <option value="">هەڵنەبژێردراو</option>
+                <option value="حیزبی دیموکراتی کوردستانی ئێران (PDKI)">حیزبی دیموکراتی کوردستانی ئێران (PDKI)</option>
+                <option value="پارتی ژیانی ئازادی کوردستان (PJAK)">پارتی ژیانی ئازادی کوردستان (PJAK)</option>
+                <option value="پارتی ئازادیی کوردستان (PAK)">پارتی ئازادیی کوردستان (PAK)</option>
+                <option value="سازمانی خەباتی کوردستانی ئێران">سازمانی خەباتی کوردستانی ئێران</option>
+                <option value="کۆمەڵە">کۆمەڵە</option>
+                <option value="حیزبێکی کوردیی تر">حیزبێکی کوردیی تر</option>
+                <option value="حەز ناکەم ناوی حیزبەکە بنووسم">حەز ناکەم ناوی حیزبەکە بنووسم</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">١٥</span>
+              <span>خۆت بە کام ئاراستە یان ڕەوتی سیاسی نزیکتر دەزانیت؟</span>
+              <span class="rule-tag">یەک وەڵام</span>
+            </legend>
+            <div class="options">
+              <label class="opt"><input type="radio" name="q15_leaning" value="لیبراڵ / لیبراڵ-دیموکرات"><span class="marker"></span><span>لیبراڵ / لیبراڵ-دیموکرات</span></label>
+              <label class="opt"><input type="radio" name="q15_leaning" value="سۆسیال دیموکرات"><span class="marker"></span><span>سۆسیال دیموکرات</span></label>
+              <label class="opt"><input type="radio" name="q15_leaning" value="کۆمۆنیست / مارکسیست"><span class="marker"></span><span>کۆمۆنیست / مارکسیست</span></label>
+              <label class="opt"><input type="radio" name="q15_leaning" value="ئاپۆیی / کۆنفیدراڵیزمی دیموکراتیک"><span class="marker"></span><span>ئاپۆیی / کۆنفیدراڵیزمی دیموکراتیک</span></label>
+              <label class="opt"><input type="radio" name="q15_leaning" value="نەتەوەیی / ناسیۆنالیستی کوردی"><span class="marker"></span><span>نەتەوەیی / ناسیۆنالیستی کوردی</span></label>
+              <label class="opt"><input type="radio" name="q15_leaning" value="پارێزکار / کۆنسێرڤاتیڤ"><span class="marker"></span><span>پارێزکار / کۆنسێرڤاتیڤ</span></label>
+              <label class="opt"><input type="radio" name="q15_leaning" value="سەربەخۆ / بێلایەن لە ڕەوتەکان"><span class="marker"></span><span>سەربەخۆ / بێلایەن لە ڕەوتەکان</span></label>
+              <label class="opt"><input type="radio" name="q15_leaning" value="ئاراستەیەکی تر"><span class="marker"></span><span>ئاراستەیەکی تر</span></label>
+              <label class="opt"><input type="radio" name="q15_leaning" value="هێشتا دیاریم نەکردووە"><span class="marker"></span><span>هێشتا دیاریم نەکردووە</span></label>
+              <label class="opt"><input type="radio" name="q15_leaning" value="پێم باشترە وەڵام نەدەم"><span class="marker"></span><span>پێم باشترە وەڵام نەدەم</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend class="q-title">
+              <span class="q-idx">١٦</span>
+              <span>هەر سەرنج یان پرسیارێکی ترت هەیە؟</span>
+              <span class="rule-tag">ئارەزوومەندانە</span>
+            </legend>
+            <textarea name="q16_other" placeholder="سەرنجی کۆتایی..."></textarea>
+          </fieldset>
+        </section>
+
+        <div class="footer-nav">
+          <div class="nav-actions">
+            <button type="button" class="btn" id="prevBtn" hidden>پێشوو</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">دواتر</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn" hidden>ناردنی وەڵامەکان</button>
+          </div>
+          <button type="button" class="btn btn-quiet" id="resetBtn">پاککردنەوەی فۆڕم</button>
+        </div>
+
+        <div id="statusMsg" class="alert" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <footer class="page-foot">پرسیارنامەی ڕای گشتی • هاوپەیمانیی هێزە سیاسییەکانی کوردستانی ئێران (CPFIK)</footer>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("pollForm");
+      const panels = Array.from(document.querySelectorAll(".step-panel"));
+      const tabs = Array.from(document.querySelectorAll(".step-tab"));
+      const progressFill = document.getElementById("progressFill");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const submitBtn = document.getElementById("submitBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const statusMsg = document.getElementById("statusMsg");
+      const partyWrap = document.getElementById("partySelectWrap");
+      const partySelect = document.getElementById("partyName");
+
+      let current = 0;
+
+      function showStatus(text, type) {
+        statusMsg.textContent = text;
+        statusMsg.className = "alert show " + type;
+      }
+
+      function clearStatus() {
+        statusMsg.className = "alert";
+        statusMsg.textContent = "";
+      }
+
+      function goTo(step, keepStatus) {
+        current = Math.max(0, Math.min(panels.length - 1, step));
+        panels.forEach((p, idx) => p.classList.toggle("active", idx === current));
+        tabs.forEach((t, idx) => {
+          t.classList.toggle("active", idx === current);
+          t.classList.toggle("done", idx < current);
+          t.setAttribute("aria-selected", idx === current ? "true" : "false");
+        });
+        progressFill.style.width = ((current + 1) / panels.length) * 100 + "%";
+        prevBtn.hidden = current === 0;
+        nextBtn.hidden = current === panels.length - 1;
+        submitBtn.hidden = current !== panels.length - 1;
+        if (!keepStatus) {
+          clearStatus();
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          goTo(Number(tab.dataset.step));
+        });
+      });
+
+      prevBtn.addEventListener("click", () => goTo(current - 1));
+      nextBtn.addEventListener("click", () => goTo(current + 1));
+
+      document.querySelectorAll(".options[data-max]").forEach((group) => {
+        const max = Number(group.dataset.max);
+        group.addEventListener("change", (e) => {
+          if (e.target.type !== "checkbox") return;
+          const checked = group.querySelectorAll('input[type="checkbox"]:checked');
+          if (checked.length > max) {
+            e.target.checked = false;
+            showStatus("لەم پرسیارەدا زۆرترین " + max + " وەڵام دەتوانیت هەڵبژێریت.", "error");
+          } else {
+            clearStatus();
+          }
+        });
+      });
+
+      form.querySelectorAll('input[name="q14_party_member"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const isYes = radio.value === "بەڵێ" && radio.checked;
+          partyWrap.hidden = !isYes;
+          if (!isYes) partySelect.value = "";
+        });
+      });
+
+      form.addEventListener("submit", (e) => {
+        const q1 = form.querySelector('input[name="q1_awareness"]:checked');
+        const q2 = form.querySelector('input[name="q2_mission"]:checked');
+        if (!q1 || !q2) {
+          e.preventDefault();
+          goTo(0, true);
+          showStatus("تکایە وەڵامی هەردوو پرسیاری پێویست (١ و ٢) بدەرەوە.", "error");
+          return;
+        }
+      });
+
+      resetBtn.addEventListener("click", () => {
+        form.reset();
+        partyWrap.hidden = true;
+        goTo(0);
+      });
+
+      goTo(0);
+    })();
+  </script>
 </body>
 </html>
